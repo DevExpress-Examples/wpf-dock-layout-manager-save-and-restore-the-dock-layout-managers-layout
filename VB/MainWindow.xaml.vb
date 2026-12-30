@@ -1,5 +1,6 @@
 Imports DevExpress.Xpf.Core
 Imports DevExpress.Xpf.Layout.Core
+Imports System.Windows
 Imports System.Windows.Controls
 
 Namespace DXSample
@@ -13,15 +14,15 @@ Namespace DXSample
             Me.InitializeComponent()
         End Sub
 
-        Private Sub OnSaveButtonClick(ByVal sender As Object, ByVal e As System.Windows.RoutedEventArgs)
+        Private Sub OnSaveButtonClick(ByVal sender As Object, ByVal e As RoutedEventArgs)
             Me.manager.SaveLayoutToXml(LayoutFileName)
         End Sub
 
-        Private Sub OnRestoreButtonClick(ByVal sender As Object, ByVal e As System.Windows.RoutedEventArgs)
+        Private Sub OnRestoreButtonClick(ByVal sender As Object, ByVal e As RoutedEventArgs)
             Me.manager.RestoreLayoutFromXml(LayoutFileName)
         End Sub
 
-        Private Sub OnAddPanelButtonClick(ByVal sender As Object, ByVal e As System.Windows.RoutedEventArgs)
+        Private Sub OnAddPanelButtonClick(ByVal sender As Object, ByVal e As RoutedEventArgs)
             Dim panel = Me.manager.DockController.AddPanel(DockType.Fill)
             panel.Name = "panel4"
             panel.Caption = "Panel4"
