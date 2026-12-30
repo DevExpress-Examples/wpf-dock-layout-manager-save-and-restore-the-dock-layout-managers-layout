@@ -2,6 +2,7 @@
 using DevExpress.Xpf.Core;
 using DevExpress.Xpf.Docking;
 using DevExpress.Xpf.Layout.Core;
+using System.Windows;
 using System.Windows.Controls;
 
 namespace DXSample {
@@ -10,13 +11,13 @@ namespace DXSample {
         public MainWindow() {
             InitializeComponent();
         }
-        private void OnSaveButtonClick(object sender, System.Windows.RoutedEventArgs e) {
+        private void OnSaveButtonClick(object sender, RoutedEventArgs e) {
             manager.SaveLayoutToXml(LayoutFileName);
         }
-        private void OnRestoreButtonClick(object sender, System.Windows.RoutedEventArgs e) {
+        private void OnRestoreButtonClick(object sender, RoutedEventArgs e) {
             manager.RestoreLayoutFromXml(LayoutFileName);
         }
-        private void OnAddPanelButtonClick(object sender, System.Windows.RoutedEventArgs e) {
+        private void OnAddPanelButtonClick(object sender, RoutedEventArgs e) {
             var panel = manager.DockController.AddPanel(DockType.Fill);
             panel.Name = "panel4";
             panel.Caption = "Panel4";
